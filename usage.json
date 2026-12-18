@@ -1,0 +1,15 @@
+{
+  "workspace": "D:\\pycharmProject\\darkFactory\\competition",
+  "sessions": 4,
+  "models": {
+    "gpt-6.3-astra": {
+      "input": 1222190,
+      "cache_write": 0,
+      "cache_read": 117397748,
+      "output": 260642,
+      "first": "2026-12-18T13:14:37.247Z",
+      "last": "2026-12-18T14:03:39.545Z",
+      "sessions": 4
+    }
+  }
+}
