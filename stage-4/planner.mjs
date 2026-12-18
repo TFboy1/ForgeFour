@@ -82,11 +82,13 @@ function evaluate(pkg, current, open, day, horizon, deployment, dependencies) {
     const exposure = open.get(id);
     // Acceptance suppresses both base and overdue weights through its
     // inclusive end. It never moves the deadline or resets the opening.
-    let acceptedDays = 0, overdueDays = 0;
+    // An acceptance belongs to a deployment/advisory pair. A target may
+    // re-open an issue that has no entry in today's open exposure list.
+    const until = exposure ? exposure.accepted_until : deployment.acceptedUntil?.(id);
+    const acceptedDays = until != null && until >= day
+      ? Math.min(horizon, offset(until, day) + 1) : 0;
+    let overdueDays = 0;
     if (exposure) {
-      if (exposure.accepted_until != null && exposure.accepted_until >= day) {
-        acceptedDays = Math.min(horizon, offset(exposure.accepted_until, day) + 1);
-      }
       const deadline = exposure.opened_day == null ? offset(exposure.fix_by, day)
         : offset(exposure.opened_day, day) + graceDays;
       overdueDays = Math.max(0, horizon - Math.max(acceptedDays, deadline + 1));
