@@ -1,4 +1,4 @@
-FROM node:24-bookworm-slim
+FROM node:24-alpine
 WORKDIR /srv/exposure
 ENV NODE_ENV=production PORT=8080 DATA_DIR=/var/lib/exposure
 RUN mkdir -p "$DATA_DIR" && chown node:node "$DATA_DIR"
