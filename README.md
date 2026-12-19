@@ -1,45 +1,47 @@
 # ForgeFour · Exposure
 
-## 项目介绍
+**English** · [简体中文](README.zh-CN.md)
 
-我希望评委先看[演示视频 01:59 的运维看板](https://youtu.be/MAsyHVhIO6w?t=119)，了解运维人员如何从 3,293 条未关闭的暴露中找出需要优先处理的问题。模拟到第 31 日时，其中 221 条已逾期，50 条已有利用记录。看板上方显示整个机群的风险概况，下方可以按软件生态筛选，查看受影响的部署和软件包。
+## Overview
 
-每天能安排的升级次数有限，哪些部署该先升级，又该升到哪个版本？这是我以 ForgeFour 单人队参加 Exposure 赛道时要解决的问题。服务根据部署清单、扫描结果和风险公告生成每日升级计划。第四阶段还支持回看历史，运维人员可以区分当天已知的风险与后来补报的风险。
+I recommend starting with the [operations dashboard at 01:59](https://youtu.be/MAsyHVhIO6w?t=119). It shows how an operator can decide which of **3,293 open exposures** need attention first. On day 31 of the simulation, 221 were overdue and 50 involved vulnerabilities known to have been exploited. The top of the dashboard summarizes risk across the fleet. Below it, operators can filter by ecosystem to see which deployments and packages are affected.
 
-## 项目信息
+With only a few maintenance slots each day, which deployments should get an upgrade first, and which versions should they move to? I entered the Exposure track as a solo participant under the name ForgeFour to answer that question. The service uses deployment inventories, scan results and security advisories to produce a daily upgrade plan. Stage 4 also lets operators look back at a particular day and distinguish what they knew then from what they learned later.
 
-| 项目 | 记录 |
+## Project at a glance
+
+| Item | Details |
 | --- | --- |
-| 队伍 | ForgeFour，单人参赛 |
-| 赛道 | Dark Factory Hackathon 2026 / Exposure |
-| 输入 | 部署清单、软件发布记录、风险公告、扫描结果、维护名额 |
-| 输出 | 每日升级计划、风险汇总、历史查询、运维看板 |
-| 参赛仓库 | [TFboy1/ForgeFour](https://github.com/TFboy1/ForgeFour) |
+| Team | ForgeFour, solo entry |
+| Track | Dark Factory Hackathon 2026 / Exposure |
+| Inputs | Deployment inventories, software releases, security advisories, scan results and available maintenance slots |
+| Outputs | Daily upgrade plans, risk summaries, historical queries and an operations dashboard |
+| Repository | [TFboy1/ForgeFour](https://github.com/TFboy1/ForgeFour) |
 
-## 录像定位
+## Video walkthrough
 
-- [00:35 · 席位交接](https://youtu.be/MAsyHVhIO6w?t=35)　工程席交出服务提交，架构席把它和分析席的规划器合并，交给审计席独立验证。
-- [00:59 · 一次被拦下的发布](https://youtu.be/MAsyHVhIO6w?t=59)　独立 HTTP 请求全部通过，容器却没能启动。[这一行修改](https://github.com/TFboy1/ForgeFour/commit/1cd41d96fa552a597371762038e7e4269013e652)让新版本进入复审。
-- [01:59 · 第四阶段看板](https://youtu.be/MAsyHVhIO6w?t=119)　从 3,293 条未关闭暴露中查看逾期情况和受影响的部署。下文给出同一场景的复现步骤。
+- [00:35 · Agent handoff](https://youtu.be/MAsyHVhIO6w?t=35) — The engineer hands over the service commit. The architect integrates it with the analyst’s planner and sends the resulting revision to the auditor for an independent review.
+- [00:59 · A blocked release](https://youtu.be/MAsyHVhIO6w?t=59) — Every independent HTTP check passed, but the container never started. After [a one-line change](https://github.com/TFboy1/ForgeFour/commit/1cd41d96fa552a597371762038e7e4269013e652), the auditor tested the new revision.
+- [01:59 · Stage 4 dashboard](https://youtu.be/MAsyHVhIO6w?t=119) — See which exposures are overdue and which deployments are affected. The instructions below reproduce the same day in the simulation.
 
-## 仓库导航
+## Repository guide
 
-每个目录均能独立构建。每行的通过数包含此前各阶段的公开检查，不能跨行相加。
+Each stage builds independently. The public check counts are cumulative, so the Stage 4 total already includes the checks from Stages 1–3.
 
-| 版本与启动说明 | 新增能力 | 冻结提交 | 本地隔离检查 |
+| Stage and run instructions | Capabilities added | Frozen commit | Local checks in isolation |
 | --- | --- | --- | ---: |
-| [阶段一](stage-1/RUN.md) | 跟踪部署、扫描和风险公告，按维护名额规划升级 | [1cd41d9](https://github.com/TFboy1/ForgeFour/commit/1cd41d96fa552a597371762038e7e4269013e652) | 8/8 |
-| [阶段二](stage-2/RUN.md) | 四种生态的版本排序、共享名额和离线看板 | [8ef1b97](https://github.com/TFboy1/ForgeFour/commit/8ef1b970360e1b8f1e8257ffffb803527fa19a04) | 20/20 |
-| [阶段三](stage-3/RUN.md) | 联合求解依赖约束，追溯依赖来源和历史状态 | [5043caa](https://github.com/TFboy1/ForgeFour/commit/5043caa6f884ee147697675bba8afeaa6f4d2a13) | 26/26 |
-| [阶段四](stage-4/RUN.md) | 处理迟到扫描、公告修订、风险接受和未执行的升级 | [4d4af77](https://github.com/TFboy1/ForgeFour/commit/4d4af7762869722cb09387149fd8101f6566d203) | 32/32 |
+| [Stage 1](stage-1/RUN.md) | Track deployments, scans and advisories. Schedule upgrades within available maintenance slots. | [1cd41d9](https://github.com/TFboy1/ForgeFour/commit/1cd41d96fa552a597371762038e7e4269013e652) | 8/8 |
+| [Stage 2](stage-2/RUN.md) | Order versions across four ecosystems, let upgrades share a slot and provide an offline dashboard. | [8ef1b97](https://github.com/TFboy1/ForgeFour/commit/8ef1b970360e1b8f1e8257ffffb803527fa19a04) | 20/20 |
+| [Stage 3](stage-3/RUN.md) | Solve dependency constraints together, trace dependencies to their roots and query historical state. | [5043caa](https://github.com/TFboy1/ForgeFour/commit/5043caa6f884ee147697675bba8afeaa6f4d2a13) | 26/26 |
+| [Stage 4](stage-4/RUN.md) | Handle late scans, revised advisories, accepted risks and upgrades that teams never carried out. | [4d4af77](https://github.com/TFboy1/ForgeFour/commit/4d4af7762869722cb09387149fd8101f6566d203) | 32/32 |
 
-第四阶段的 [HTTP 入口](stage-4/server.mjs) 读取[机群状态](stage-4/fleet.mjs)和[历史记录](stage-4/history.mjs)。[规划器](stage-4/planner.mjs)比较可避免的损失，[依赖求解器](stage-4/solver.mjs)检查升级组合能否共存。
+In Stage 4, the [HTTP server](stage-4/server.mjs) reads the [current fleet state](stage-4/fleet.mjs) and [historical records](stage-4/history.mjs). The [planner](stage-4/planner.mjs) compares how much loss each option could prevent. The [dependency solver](stage-4/solver.mjs) checks which upgrades can coexist.
 
-[四席指令](mandates/) · [房间导出](room.json) · [模型用量](usage.json) · [FACTORY.md](FACTORY.md)
+[Agent mandates](mandates/) · [Full Band room export](room.json) · [Model usage](usage.json) · [Factory design and audit record (Chinese)](FACTORY.md)
 
-## 复现视频中的第 31 日
+## Reproduce day 31 from the video
 
-在仓库根目录使用 Bash、Docker 和 curl。服务含重置和导出测试数据的接口，仅绑定本机。以下操作只用于新建的临时容器。确认本机 18474 端口空闲，后续命令在同一个终端执行。
+Run the commands from the repository root in a single Bash session with Docker and curl installed. Check that local port 18474 is free. The service exposes test endpoints that can reset and export data, so keep it bound to localhost and use a fresh, disposable container.
 
 ```bash
 set -eu
@@ -49,7 +51,7 @@ trap 'docker stop "$cid" >/dev/null' EXIT
 curl -fsS --retry 10 --retry-all-errors --retry-delay 1 http://127.0.0.1:18474/health
 ```
 
-健康接口返回 `{"ready":true}`。新实例没有视频中的历史数据。要生成相同场景，请准备 Git 和 uv，在临时目录中签出比赛当日的官方模拟器。已有相同版本题包和环境时，可直接设置 `KIT` 和 `PY` 跳过安装。
+The health endpoint returns `{"ready":true}`. A fresh instance has no simulation history. To recreate the demo, use Git and uv to install the official simulator at the revision used during the event. If you already have that revision and its Python environment, set `KIT` and `PY` to their paths and skip this installation step.
 
 ```bash
 KIT="$(mktemp -d)/kit"
@@ -60,7 +62,7 @@ PY="$KIT/.venv/bin/python"
 uv pip install --python "$PY" -r "$KIT/harness/requirements.txt"
 ```
 
-以种子 7 模拟第 0 至 31 日。下面的操作会初始化测试数据，请勿对已有实例执行。
+Run the simulation with seed 7 for days 0 through 31, inclusive. **This step initializes the test data. Only run it against the fresh container you just started.**
 
 ```bash
 (
@@ -83,25 +85,27 @@ PY
 curl -fsS -H 'Authorization: Bearer ForgeFourDemoOnly' http://127.0.0.1:18474/summary
 ```
 
-预期汇总如下。
+The summary should match the values shown in the video.
 
 ```json
 {"day":31,"open_exposures":3293,"overdue":221,"exploited_open":50,"risk":854538}
 ```
 
-打开[本地看板](http://127.0.0.1:18474/dashboard)，输入本次模拟专用的 `ForgeFourDemoOnly`。生态筛选只改变明细列表，顶部汇总仍覆盖整个机群。退出当前 Bash 会话会停止临时容器。也可执行 `docker stop "$cid" && trap - EXIT` 提前停止。
+Open the [local dashboard](http://127.0.0.1:18474/dashboard) and enter the demo token `ForgeFourDemoOnly`. The ecosystem filter changes the detail list while the summary still covers the entire fleet.
 
-## 结果的适用范围
+Exiting the Bash session stops the temporary container. To stop it sooner, run `docker stop "$cid" && trap - EXIT`.
 
-视频中的 **45.9%** 来自阶段一冻结版的独立本地实验。每组 200 个部署、90 天。对照组按规范第 14 节的起始策略选择升级，实验组采用服务返回的计划。两组使用相同种子并分别通过模拟器审计。
+## What the 45.9% reduction measures
 
-| 种子 | 起始策略损失 | 阶段一损失 |
+The **45.9% reduction in simulated loss** shown in the video comes from a separate local experiment with the frozen Stage 1 release. Each run covered 200 deployments over 90 days. The control group selected upgrades using the starting policy in Section 14 of the specification. The other group followed the service’s plans. Both groups used the same seeds and passed the simulator’s audit independently.
+
+| Seed | Starting policy loss | Stage 1 loss |
 | --- | ---: | ---: |
 | 7 | 80,301,721 | 42,937,026 |
 | 11 | 73,894,441 | 44,918,528 |
 | 23 | 66,586,102 | 31,625,182 |
-| **合计** | **220,782,264** | **119,480,736** |
+| **Total** | **220,782,264** | **119,480,736** |
 
-总损失减少 101,301,528，降幅按两列总和计算。该实验独立于第四阶段看板演示。官方使用另行评测的场景，公开测试通过数和上述损失均不能预测排名。
+Across all three seeds, total loss fell by 101,301,528. The percentage uses the two column totals. This experiment was separate from the Stage 4 dashboard demo. The judges use their own scenarios, so neither these losses nor the public check counts predict the final ranking.
 
-**已知限制**　第一阶段没有为部分被拒请求保留正文摘要。迁移到后续版本后，若同一路径和幂等键配上不同的有效正文，可能仍返回 `422`，而预期为 `409`。详见[审计记录](FACTORY.md#已知限制)。
+**Known limitation.** Stage 1 did not retain a digest of the request body for some rejected requests. After migration, retrying the same path and idempotency key with a different valid body can still return `422` where `409` is expected. See the [audit record (Chinese)](FACTORY.md#已知限制).
